@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galería de Instagram</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    header { padding: 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; border-bottom: 1px solid #ccc3; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px; padding: 16px;
+    }
+    .card {
+      border-radius: 12px; overflow: hidden; border: 1px solid #ccc3; background: #0000;
+      transition: transform .12s ease;
+    }
+    .thumb { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+    .meta { padding: 10px; font-size: 12px; display: grid; gap: 6px; }
+    .badge { font-size: 10px; padding: 2px 6px; border-radius: 999px; border: 1px solid #ccc5; width: max-content; }
+    .actions { display: flex; gap: 8px; justify-content: center; padding: 12px; }
+    .btn {
+      text-decoration: none; border: 1px solid #ccc5; padding: 8px 12px; border-radius: 8px; font-size: 14px;
+    }
+    .card:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0;font-size:18px;">Galería de Instagram</h1>
+    <nav class="actions">
+      <% if (page.hasPrev) { %>
+        <a class="btn" href="/gallery?after=<%= page.prev %>">« Anteriores</a>
+      <% } %>
+      <% if (page.hasNext) { %>
+        <a class="btn" href="/gallery?after=<%= page.next %>">Más recientes »</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <% page.items.forEach(p => { %>
+      <article class="card">
+        <a href="<%= p.permalink %>" target="_blank" rel="noopener">
+          <img class="thumb" src="<%= p.imageUrl %>" alt="<%= (p.caption || 'Post') %>">
+        </a>
+        <div class="meta">
+          <span class="badge"><%= p.media_type %></span>
+          <time datetime="<%= p.timestamp %>"><%= new Date(p.timestamp).toLocaleString() %></time>
+          <% if (p.caption) { %>
+            <div><%= p.caption.substring(0,120) %><%= p.caption.length > 120 ? '…' : '' %></div>
+          <% } %>
+        </div>
+      </article>
+    <% }) %>
+  </main>
+
+  <div class="actions" style="margin-bottom:24px;">
+    <% if (page.hasPrev) { %>
+      <a class="btn" href="/gallery?after=<%= page.prev %>">« Anteriores</a>
+    <% } %>
+    <% if (page.hasNext) { %>
+      <a class="btn" href="/gallery?after=<%= page.next %>">Más recientes »</a>
+    <% } %>
+  </div>
+</body>
+</html>
