@@ -11,6 +11,17 @@ Aplicación Node.js + Express que muestra una **galería de posts de Instagram**
 - Vista en `/gallery` lista para incrustar en cualquier web vía `<iframe>`.
 - Servidor Express con endpoints organizados.
 - Compatible con despliegues locales y en producción (Vercel, Render, etc.).
+- Crea en la raiz un fichero .env con el contenido:
+
+```bash
+
+PORT=3000
+IG_USER_ID=xxxxxx    # p.ej. 17841476517949422
+IG_ACCESS_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+# Para renovar automáticamente (opcional)
+FB_APP_ID=xxxxxxxxxxxx
+FB_APP_SECRET=xxxxxxxxxxxxxxxxxxxxxxxx
+```
 
 ---
 
